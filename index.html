@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My website</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --ink: #14213d;
+    --accent: #0b7a75;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #101826; --ink: #e8edf4; --accent: #5cc8c0; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    padding: 2rem;
+  }
+  main { max-width: 34rem; }
+  h1 {
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+    line-height: 1.05;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+  }
+  p { font-size: 1.15rem; line-height: 1.6; margin: 0 0 1.5rem; }
+  a {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>This site is live.</h1>
+    <p>This is my own corner of the internet. More coming soon.</p>
+    <a href="mailto:you@example.com">Get in touch</a>
+  </main>
+</body>
+</html>
