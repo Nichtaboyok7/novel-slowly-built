@@ -29,6 +29,44 @@
     <h1>Novel Part 1</h1>
     <p>It was dark, when Jimmy woke to a clap of thunder. There was a thunderstorm outside. He looked at the clock. It was 02:00. He wanted to go back to sleep, but he couldn't. It may have been the noise from the thunderstorm, or his body had waken up. He didn't know. He decided to get out of bed and drink some water. Yes, some water would definitely make him feel better. But there was something different. He could feel it. He looked around. Everything in his apartment looked the same, everything was where it was supposed to be. Then what was different? Jimmy decided that he was probably just sleepy and felt like that. He went back to bed and slept.</p>
     <p>When he woke up, it was still dark. He looked at the clock. It was still 02:00. He started worrying. He checked the clock. It wasn't moving. He laughed at himself and went to get a new battery for the clock. He put it in, but it would still not work. He left it on the table and mumbled something about getting it fixed tomorrow. He went to sleep. Later, he woke up again, but it was still dark. He checked his phone. The time? It was 02:00. He laughed and said: 'What a coincidence!' Although, inside him, there was a trace of fear. He decided that he wouldn't sleep any longer. He would go to buy some chips and watch a movie.</p>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+<div id="grade-widget" style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; margin: 16px 0; padding: 12px; border: 2px solid #222; max-width: 380px;">
+  <div style="margin-bottom: 8px;">Rate this page:</div>
+  
+  <div id="grade-buttons" style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <button onclick="castVote('A')" style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; padding: 4px 12px; cursor: pointer; border: 2px solid #222; background: #fff;">A</button>
+    <button onclick="castVote('B')" style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; padding: 4px 12px; cursor: pointer; border: 2px solid #222; background: #fff;">B</button>
+    <button onclick="castVote('C')" style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; padding: 4px 12px; cursor: pointer; border: 2px solid #222; background: #fff;">C</button>
+    <button onclick="castVote('D')" style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; padding: 4px 12px; cursor: pointer; border: 2px solid #222; background: #fff;">D</button>
+    <button onclick="castVote('F')" style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; padding: 4px 12px; cursor: pointer; border: 2px solid #222; background: #fff;">F</button>
+  </div>
+
+  <div id="vote-results">
+    A: 0 | B: 0 | C: 0 | D: 0 | F: 0
+  </div>
+</div>
+
+<script>
+  (function() {
+    const pageKey = 'votes_' + window.location.pathname;
+    let votes = JSON.parse(localStorage.getItem(pageKey)) || { A: 0, B: 0, C: 0, D: 0, F: 0 };
+
+    function updateDisplay() {
+      document.getElementById('vote-results').textContent = 
+        `A: ${votes.A} | B: ${votes.B} | C: ${votes.C} | D: ${votes.D} | F: ${votes.F}`;
+    }
+
+    window.castVote = function(grade) {
+      votes[grade]++;
+      localStorage.setItem(pageKey, JSON.stringify(votes));
+      updateDisplay();
+    };
+
+    updateDisplay();
+  })();
+</script>
+
     <p><a href="index.html">Back to home</a></p>
   </main>
 </body>
