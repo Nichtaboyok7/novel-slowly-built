@@ -66,7 +66,171 @@
     updateDisplay();
   })();
 </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comments Section</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
+  <style>
+    .comments-wrapper {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 3px solid #222;
+      background-color: #f9f9f9;
+      color: #222;
+    }
+
+    .comments-wrapper h2 {
+      margin-top: 0;
+      font-size: 24px;
+      border-bottom: 2px solid #222;
+      padding-bottom: 10px;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .comment-form input,
+    .comment-form textarea {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+      padding: 10px;
+      border: 2px solid #222;
+      background-color: #fff;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .comment-form textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .comment-form button {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 10px 20px;
+      background-color: #222;
+      color: #fff;
+      border: 2px solid #222;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .comment-form button:hover {
+      background-color: #444;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .comment-item {
+      border: 2px solid #222;
+      background-color: #fff;
+      padding: 12px 15px;
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed #ccc;
+      padding-bottom: 4px;
+    }
+
+    .comment-date {
+      font-weight: 400;
+      color: #666;
+      font-size: 16px;
+    }
+
+    .comment-body {
+      margin: 0;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="comments-wrapper">
+    <h2>Leave a Comment</h2>
+    
+    <form class="comment-form" id="commentForm">
+      <input type="text" id="username" placeholder="Your Name" required>
+      <textarea id="commentText" placeholder="Write your comment here..." required></textarea>
+      <button type="submit">Post Comment</button>
+    </form>
+
+    <div class="comment-list" id="commentList">
+      <!-- Example existing comment -->
+      <div class="comment-item">
+        <div class="comment-header">
+          <span>PlayerOne</span>
+          <span class="comment-date">Just now</span>
+        </div>
+        <p class="comment-body">Awesome website! Love the retro font.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const commentForm = document.getElementById('commentForm');
+    const commentList = document.getElementById('commentList');
+
+    commentForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('username');
+      const textInput = document.getElementById('commentText');
+
+      // Create comment container
+      const commentItem = document.createElement('div');
+      commentItem.className = 'comment-item';
+
+      // Create header with name and date
+      const commentHeader = document.createElement('div');
+      commentHeader.className = 'comment-header';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = nameInput.value;
+
+      const dateSpan = document.createElement('span');
+      dateSpan.className = 'comment-date';
+      dateSpan.textContent = new Date().toLocaleDateString();
+
+      commentHeader.appendChild(nameSpan);
+      commentHeader.appendChild(dateSpan);
+
+      // Create comment text
+      const commentBody = document.createElement('p');
+      commentBody.className = 'comment-body';
+      commentBody.textContent = textInput.value;
+
+      // Assemble and add to top of list
+      commentItem.appendChild(commentHeader);
+      commentItem.appendChild(commentBody);
+      commentList.prepend(commentItem);
+
+      // Clear form
+      nameInput.value = '';
+      textInput.value = '';
+    });
+  </script>
     <p><a href="index.html">Back to home</a></p>
   </main>
 </body>
